@@ -1,0 +1,26 @@
+[Unit]
+Description=NFC URL Listener Daemon
+# Ensure the smartcard daemon is running before our script starts
+After=network.target pcscd.service
+Requires=pcscd.service
+
+[Service]
+Type=simple
+# Run as root to completely bypass polkit remote SSH restrictions
+User=root
+# Set this to the directory where your script lives
+WorkingDirectory=/home/stephen/listen
+
+# Source NVM dynamically to avoid hardcoding the v24.18.0 Node path
+ExecStart=/bin/bash -c 'source /home/stephen/.nvm/nvm.sh && npx tsx /home/stephen/listen/listen.ts'
+
+# Automatically restart the script if it crashes or the reader is momentarily unplugged
+Restart=always
+RestartSec=5
+
+# Route console.log output into the standard system logs
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

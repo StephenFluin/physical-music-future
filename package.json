@@ -1,0 +1,26 @@
+{
+  "name": "physical-music-future",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NFC tooling for writing URL records to tags from Node.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "listen": "tsx listen.ts",
+    "write:url": "tsx write-url-to-nfc.ts",
+    "write:url:dist": "npm run build && node dist/write-url-to-nfc.js"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "ndef": "^0.2.0",
+    "nfc-pcsc": "^0.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.7.2"
+  },
+  "allowScripts": {
+    "@pokusew/pcsclite@0.6.0": true,
+    "esbuild@0.28.1": true
+  }
+}
